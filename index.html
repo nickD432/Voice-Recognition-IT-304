@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Recognition Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1b1a17;
+    --soft: #6b665c;
+    --rule: #d6cfbf;
+    --red: #c2412d;
+    --red-pale: #ecd3c9;
+    --serif: "Source Serif 4", Georgia, serif;
+    --display: "Fraunces", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  a { color: var(--red); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 22px 0 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero { padding: 56px 0 24px; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(48px, 9vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 32px;
+  }
+  .hero-dek {
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 0;
+    max-width: 30ch;
+  }
+  .toc {
+    font-family: var(--mono);
+    font-size: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .toc li { border-bottom: 1px solid var(--rule); }
+  .toc a {
+    display: flex;
+    gap: 14px;
+    padding: 9px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .toc a span { color: var(--red); }
+  .toc a:hover { color: var(--red); }
+  .wave { display: block; width: 100%; height: auto; margin: 40px 0 0; }
+
+  /* ---------- Sections ---------- */
+  section.chapter {
+    border-top: 2px solid var(--ink);
+    padding: 40px 0 64px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+  }
+  .num {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 96px;
+    line-height: 0.8;
+    color: var(--red);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--soft);
+    margin-top: 14px;
+  }
+  .body { max-width: 700px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+  }
+  h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 25px;
+    margin: 40px 0 10px;
+  }
+  .asked {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--soft);
+    margin: 0 0 22px;
+    padding-left: 14px;
+    border-left: 2px solid var(--rule);
+  }
+  .lede {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+  .lede::first-letter {
+    font-family: var(--display);
+    font-weight: 800;
+    float: left;
+    font-size: 78px;
+    line-height: 0.82;
+    padding: 6px 10px 0 0;
+    color: var(--red);
+  }
+  p { margin: 0 0 16px; }
+  ul { padding-left: 20px; margin: 0 0 16px; }
+  li { margin-bottom: 10px; }
+  li::marker { color: var(--red); }
+  .why {
+    font-style: italic;
+    color: #3d3a34;
+  }
+  .why b { font-style: normal; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); margin-right: 6px; }
+
+  figure { margin: 32px 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--soft);
+    margin-top: 10px;
+    border-top: 1px solid var(--rule);
+    padding-top: 8px;
+  }
+  .side-fig {
+    float: right;
+    width: 230px;
+    margin: 6px 0 16px 32px;
+  }
+
+  .pull {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 36px 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .pull span { color: var(--red); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 24px 0;
+    border-top: 1px solid var(--ink);
+  }
+  .two-col > div { padding: 18px 24px 4px 0; }
+  .two-col > div + div { padding: 18px 0 4px 24px; border-left: 1px solid var(--rule); }
+  .two-col h4 {
+    font-family: var(--display);
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .two-col .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--red);
+  }
+  .two-col p, .two-col li { font-size: 17px; }
+
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 28px;
+    border-top: 1px solid var(--ink);
+    padding-top: 18px;
+  }
+  .three h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    margin: 0 0 10px;
+  }
+  .three ul { padding-left: 18px; }
+  .three li { font-size: 16.5px; line-height: 1.5; }
+
+  .pending {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--soft);
+    border: 1px dashed var(--soft);
+    padding: 22px;
+    text-align: center;
+  }
+
+  .sources ol {
+    columns: 2;
+    column-gap: 40px;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-left: 22px;
+  }
+  .sources li { break-inside: avoid; word-break: break-word; }
+
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 18px 0 40px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    margin: 0; padding: 0;
+  }
+  .tabs ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs ul::-webkit-scrollbar { display: none; }
+  .tabs a {
+    display: block; white-space: nowrap;
+    font-family: var(--mono); font-size: 13.5px;
+    padding: 14px 18px 12px;
+    color: var(--soft); text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tabs a span { color: var(--red); margin-right: 6px; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red); }
+  .panel[hidden] { display: none; }
+  .panel > section.chapter:first-child { border-top: 0; }
+  .pager {
+    display: flex; justify-content: space-between; gap: 16px;
+    border-top: 1px solid var(--ink);
+    padding: 18px 0 56px;
+    font-family: var(--mono); font-size: 14px;
+  }
+  .pager a { color: var(--ink); text-decoration: none; }
+  .pager a:hover { color: var(--red); }
+  .pager small { display: block; color: var(--soft); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; }
+  .pager .next { text-align: right; margin-left: auto; }
+  .example-tag {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--red); margin: 44px 0 0;
+  }
+  .example-tag + h3 { margin-top: 4px; font-size: 30px; }
+  h4.sub { font-family: var(--display); font-size: 20px; margin: 26px 0 6px; }
+
+  @media (max-width: 820px) {
+    body { font-size: 17.5px; }
+    .hero-grid, section.chapter, .two-col, .three { grid-template-columns: 1fr; }
+    section.chapter { gap: 8px; }
+    .num { font-size: 64px; }
+    .two-col > div, .two-col > div + div { padding: 18px 0 4px; border-left: 0; }
+    .two-col > div + div { border-top: 1px solid var(--rule); }
+    .side-fig { float: none; width: 100%; max-width: 280px; margin: 20px 0; }
+    .sources ol { columns: 1; }
+    .tabs a { padding: 12px 12px 10px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <span>IT 304 &middot; Final Presentation</span>
+    <span>Technology &amp; Society</span>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <ul role="tablist">
+      <li><a href="#introduction" role="tab" data-tab="introduction"><span>01</span>Introduction</a></li>
+      <li><a href="#applications" role="tab" data-tab="applications"><span>02</span>Applications</a></li>
+      <li><a href="#implications" role="tab" data-tab="implications"><span>03</span>Social Implications</a></li>
+      <li><a href="#ethics" role="tab" data-tab="ethics"><span>04</span>Ethical Lenses</a></li>
+      <li><a href="#recommendations" role="tab" data-tab="recommendations"><span>05</span>Recommendations</a></li>
+      <li><a href="#sources" role="tab" data-tab="sources"><span>&rarr;</span>Sources</a></li>
+    </ul>
+  </nav>
+
+
+  <div class="panel" data-panel="introduction" role="tabpanel">
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <h1>Voice<br>Recog&shy;nition<em>.</em></h1>
+    <div class="hero-dek-wrap" style="margin-top:28px">
+      <p class="hero-dek">Your voice can unlock your phone, write your texts, and verify your bank account. So what happens when someone else can use it too?</p>
+      
+    </div>
+
+    <!-- Waveform illustration -->
+    <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#1b1a17">
+        <rect x="0" y="56" width="4" height="8"/><rect x="10" y="52" width="4" height="16"/><rect x="20" y="48" width="4" height="24"/><rect x="30" y="54" width="4" height="12"/><rect x="40" y="40" width="4" height="40"/><rect x="50" y="30" width="4" height="60"/><rect x="60" y="44" width="4" height="32"/><rect x="70" y="52" width="4" height="16"/><rect x="80" y="36" width="4" height="48"/><rect x="90" y="20" width="4" height="80"/><rect x="100" y="34" width="4" height="52"/><rect x="110" y="48" width="4" height="24"/><rect x="120" y="55" width="4" height="10"/><rect x="130" y="57" width="4" height="6"/><rect x="140" y="50" width="4" height="20"/><rect x="150" y="38" width="4" height="44"/><rect x="160" y="26" width="4" height="68"/><rect x="170" y="14" width="4" height="92"/><rect x="180" y="30" width="4" height="60"/><rect x="190" y="42" width="4" height="36"/><rect x="200" y="50" width="4" height="20"/><rect x="210" y="56" width="4" height="8"/><rect x="220" y="57" width="4" height="6"/><rect x="230" y="46" width="4" height="28"/><rect x="240" y="32" width="4" height="56"/><rect x="250" y="40" width="4" height="40"/><rect x="260" y="24" width="4" height="72"/><rect x="270" y="36" width="4" height="48"/><rect x="280" y="48" width="4" height="24"/><rect x="290" y="54" width="4" height="12"/><rect x="300" y="57" width="4" height="6"/><rect x="310" y="57" width="4" height="6"/><rect x="320" y="52" width="4" height="16"/><rect x="330" y="42" width="4" height="36"/><rect x="340" y="28" width="4" height="64"/><rect x="350" y="18" width="4" height="84"/><rect x="360" y="34" width="4" height="52"/><rect x="370" y="44" width="4" height="32"/><rect x="380" y="38" width="4" height="44"/><rect x="390" y="50" width="4" height="20"/><rect x="400" y="56" width="4" height="8"/><rect x="410" y="48" width="4" height="24"/><rect x="420" y="36" width="4" height="48"/><rect x="430" y="22" width="4" height="76"/><rect x="440" y="10" width="4" height="100"/><rect x="450" y="26" width="4" height="68"/><rect x="460" y="40" width="4" height="40"/><rect x="470" y="52" width="4" height="16"/><rect x="480" y="57" width="4" height="6"/>
+      </g>
+      <g fill="#c2412d">
+        <rect x="520" y="57" width="4" height="6"/><rect x="530" y="52" width="4" height="16"/><rect x="540" y="42" width="4" height="36"/><rect x="550" y="28" width="4" height="64"/><rect x="560" y="18" width="4" height="84"/><rect x="570" y="34" width="4" height="52"/><rect x="580" y="44" width="4" height="32"/><rect x="590" y="38" width="4" height="44"/><rect x="600" y="50" width="4" height="20"/><rect x="610" y="56" width="4" height="8"/><rect x="620" y="48" width="4" height="24"/><rect x="630" y="36" width="4" height="48"/><rect x="640" y="22" width="4" height="76"/><rect x="650" y="10" width="4" height="100"/><rect x="660" y="26" width="4" height="68"/><rect x="670" y="40" width="4" height="40"/><rect x="680" y="52" width="4" height="16"/><rect x="690" y="57" width="4" height="6"/><rect x="700" y="50" width="4" height="20"/><rect x="710" y="38" width="4" height="44"/><rect x="720" y="26" width="4" height="68"/><rect x="730" y="14" width="4" height="92"/><rect x="740" y="30" width="4" height="60"/><rect x="750" y="42" width="4" height="36"/><rect x="760" y="50" width="4" height="20"/><rect x="770" y="56" width="4" height="8"/><rect x="780" y="46" width="4" height="28"/><rect x="790" y="32" width="4" height="56"/><rect x="800" y="40" width="4" height="40"/><rect x="810" y="24" width="4" height="72"/><rect x="820" y="36" width="4" height="48"/><rect x="830" y="48" width="4" height="24"/><rect x="840" y="54" width="4" height="12"/><rect x="850" y="40" width="4" height="40"/><rect x="860" y="30" width="4" height="60"/><rect x="870" y="44" width="4" height="32"/><rect x="880" y="52" width="4" height="16"/><rect x="890" y="36" width="4" height="48"/><rect x="900" y="20" width="4" height="80"/><rect x="910" y="34" width="4" height="52"/><rect x="920" y="48" width="4" height="24"/><rect x="930" y="55" width="4" height="10"/><rect x="940" y="50" width="4" height="20"/><rect x="950" y="40" width="4" height="40"/><rect x="960" y="52" width="4" height="16"/><rect x="970" y="56" width="4" height="8"/><rect x="980" y="57" width="4" height="6"/><rect x="990" y="58" width="4" height="4"/>
+      </g>
+    </svg>
+    <p style="font-family:var(--mono);font-size:12.5px;color:var(--soft);margin-top:8px;">A real voice (black) and its AI clone (red). Can you tell them apart? Most systems can't either.</p>
+  </header>
+
+  <!-- ================= 01 INTRODUCTION ================= -->
+  <section class="chapter" >
+    <div>
+      <div class="num">01</div>
+      <div class="kicker">Introduction</div>
+    </div>
+    <div class="body">
+      <h2>What is voice recognition, and why did we pick it?</h2>
+
+      <h3>The technology</h3>
+      <p class="lede">We chose voice recognition technology: software that recognizes a specific person's voice when they speak to a device.</p>
+      <p>It works by picking out patterns in how someone talks, such as pitch, tone, accent, and rhythm. Those patterns are compared against stored voice data, either on the device itself or in the cloud. When the system finds a match, it can confirm who is speaking (AWS, n.d.).</p>
+
+      <figure>
+        <svg viewBox="0 0 700 170" role="img" aria-label="Diagram: a voice is captured, turned into a pattern, compared to stored voiceprints, and matched">
+          <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#1b1a17">
+            <!-- mic -->
+            <rect x="40" y="30" width="34" height="56" rx="17" fill="none" stroke="#1b1a17" stroke-width="3"/>
+            <path d="M28 70 q29 40 58 0" fill="none" stroke="#1b1a17" stroke-width="3"/>
+            <line x1="57" y1="100" x2="57" y2="116" stroke="#1b1a17" stroke-width="3"/>
+            <line x1="42" y1="116" x2="72" y2="116" stroke="#1b1a17" stroke-width="3"/>
+            <text x="57" y="150" text-anchor="middle">1. Capture</text>
+            <!-- arrow -->
+            <path d="M110 70 h60" stroke="#c2412d" stroke-width="2.5" marker-end="url(#ah)"/>
+            <!-- pattern -->
+            <g stroke="#1b1a17" stroke-width="3" stroke-linecap="round">
+              <line x1="200" y1="62" x2="200" y2="78"/><line x1="212" y1="46" x2="212" y2="94"/><line x1="224" y1="56" x2="224" y2="84"/><line x1="236" y1="34" x2="236" y2="106"/><line x1="248" y1="50" x2="248" y2="90"/><line x1="260" y1="60" x2="260" y2="80"/><line x1="272" y1="42" x2="272" y2="98"/><line x1="284" y1="58" x2="284" y2="82"/>
+            </g>
+            <text x="242" y="150" text-anchor="middle">2. Find patterns</text>
+            <path d="M310 70 h60" stroke="#c2412d" stroke-width="2.5" marker-end="url(#ah)"/>
+            <!-- database -->
+            <ellipse cx="440" cy="40" rx="44" ry="12" fill="none" stroke="#1b1a17" stroke-width="3"/>
+            <path d="M396 40 v60 a44 12 0 0 0 88 0 v-60" fill="none" stroke="#1b1a17" stroke-width="3"/>
+            <path d="M396 70 a44 12 0 0 0 88 0" fill="none" stroke="#1b1a17" stroke-width="3"/>
+            <text x="440" y="150" text-anchor="middle">3. Compare</text>
+            <path d="M510 70 h60" stroke="#c2412d" stroke-width="2.5" marker-end="url(#ah)"/>
+            <!-- check -->
+            <circle cx="630" cy="70" r="38" fill="#c2412d"/>
+            <path d="M612 70 l12 13 l24 -26" fill="none" stroke="#f3efe6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="630" y="150" text-anchor="middle">4. Match</text>
+          </g>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2412d"/></marker></defs>
+        </svg>
+        <figcaption>Fig. 1 &mdash; How a system recognizes a voice.</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div>
+          <span class="tag">Voice recognition</span>
+          <h4>Who is speaking?</h4>
+          <p>Identifies the person. Example: a bank confirming it's really you on the phone.</p>
+        </div>
+        <div>
+          <span class="tag">Speech recognition</span>
+          <h4>What are they saying?</h4>
+          <p>Understands the words. Example: Siri turning what you say into a text message.</p>
+        </div>
+      </div>
+      <p>The two terms are often used interchangeably, and most everyday products, like smart speakers, use both (AWS, n.d.). The technology shows up everywhere from hospitals, where doctors dictate patient notes, to aviation, where pilots use voice commands, as well as in banking, customer service, and smart home devices like Amazon Alexa and Google Home.</p>
+
+      <h3>Why it matters</h3>
+      <p>We chose voice recognition because it's part of many people's daily lives, often without them noticing. It's also a technology that can clearly help <em>and</em> harm. The same system that gives someone with a disability hands-free access to a computer can also record private conversations, misunderstand certain speakers, or be fooled by a fake voice.</p>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#applications" class="next"><small>Next</small>Applications &rarr;</a></div>
+  </div>
+
+  <div class="panel" data-panel="applications" role="tabpanel">
+  <!-- ================= 02 APPLICATIONS ================= -->
+  <section class="chapter" >
+    <div>
+      <div class="num">02</div>
+      <div class="kicker">Applications</div>
+    </div>
+    <div class="body">
+      <h2>Where it's used in the real world</h2>
+      <p class="asked">Provide at least two real-world examples using the chosen technology. Provide the examples in detail so people can understand the contexts well.</p>
+      <p class="lede">We looked at two very different places voice technology is being used: a doctor's office, where the stakes are life and death, and a fast-food drive-thru, where the stakes are a wrong order. Both show the same pattern: it saves time when it works, and causes real problems when it doesn't.</p>
+
+      <!-- Example 1 -->
+      <p class="example-tag">Example 1 &middot; Healthcare</p>
+      <h3>AI scribes in the doctor's office</h3>
+
+      <h4 class="sub">The problem</h4>
+      <p>Doctors and other clinicians are in high demand and short supply, yet they spend more time on paperwork and electronic health records than on caring for patients. That imbalance is a major cause of burnout, and when one burned-out clinician leaves or takes time off, an already short-staffed clinic falls further behind (Olson et al., 2025).</p>
+
+      <h4 class="sub">The solution being tested</h4>
+      <p>An <strong>"ambient AI scribe"</strong> listens in the background during a doctor's appointment and automatically drafts the clinical notes, so the doctor can focus on the patient instead of typing. A 2025 study tested one AI scribe with 263 doctors and other clinicians at six U.S. health systems for 30 days (Olson et al., 2025).</p>
+
+      <figure>
+        <svg viewBox="0 0 700 150" role="img" aria-label="Bar chart: clinicians reporting burnout fell from 51.9 percent before to 38.8 percent after 30 days with an AI scribe">
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#1b1a17">
+            <text x="0" y="42">Before</text>
+            <rect x="130" y="22" width="519" height="30" fill="#1b1a17"/>
+            <text x="659" y="42" font-weight="500">51.9%</text>
+            <text x="0" y="102">After 30 days</text>
+            <rect x="130" y="82" width="388" height="30" fill="#c2412d"/>
+            <text x="528" y="102" font-weight="500">38.8%</text>
+            <line x1="130" y1="10" x2="130" y2="126" stroke="#1b1a17"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 5 &mdash; Share of clinicians reporting burnout before and after using an AI scribe (Olson et al., 2025).</figcaption>
+      </figure>
+
+      <h4 class="sub">The catch</h4>
+      <p>When the auditor general of Ontario, Canada, tested 20 AI scribe systems the provincial government had approved for doctors, every one of them made mistakes on recordings of simulated doctor&ndash;patient conversations (Office of the Auditor General of Ontario, 2026):</p>
+
+      <figure>
+        <svg viewBox="0 0 700 170" role="img" aria-label="Of 20 approved AI scribes: 12 recorded the wrong medication, 9 invented treatment steps, 17 missed mental health details">
+                    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#1b1a17">
+            <text x="0" y="26">Wrong medication</text>
+            <text x="0" y="86">Invented treatment</text>
+            <text x="0" y="146">Missed mental health</text>
+          </g>
+          <g transform="translate(180 10)"><rect x="0" y="0" width="20" height="20" fill="#c2412d"/><rect x="23" y="0" width="20" height="20" fill="#c2412d"/><rect x="46" y="0" width="20" height="20" fill="#c2412d"/><rect x="69" y="0" width="20" height="20" fill="#c2412d"/><rect x="92" y="0" width="20" height="20" fill="#c2412d"/><rect x="115" y="0" width="20" height="20" fill="#c2412d"/><rect x="138" y="0" width="20" height="20" fill="#c2412d"/><rect x="161" y="0" width="20" height="20" fill="#c2412d"/><rect x="184" y="0" width="20" height="20" fill="#c2412d"/><rect x="207" y="0" width="20" height="20" fill="#c2412d"/><rect x="230" y="0" width="20" height="20" fill="#c2412d"/><rect x="253" y="0" width="20" height="20" fill="#c2412d"/><rect x="277" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="300" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="323" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="346" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="369" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="392" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="415" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="438" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/></g>
+          <g transform="translate(180 70)"><rect x="0" y="0" width="20" height="20" fill="#c2412d"/><rect x="23" y="0" width="20" height="20" fill="#c2412d"/><rect x="46" y="0" width="20" height="20" fill="#c2412d"/><rect x="69" y="0" width="20" height="20" fill="#c2412d"/><rect x="92" y="0" width="20" height="20" fill="#c2412d"/><rect x="115" y="0" width="20" height="20" fill="#c2412d"/><rect x="138" y="0" width="20" height="20" fill="#c2412d"/><rect x="161" y="0" width="20" height="20" fill="#c2412d"/><rect x="184" y="0" width="20" height="20" fill="#c2412d"/><rect x="208" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="231" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="254" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="277" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="300" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="323" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="346" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="369" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="392" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="415" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="438" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/></g>
+          <g transform="translate(180 130)"><rect x="0" y="0" width="20" height="20" fill="#c2412d"/><rect x="23" y="0" width="20" height="20" fill="#c2412d"/><rect x="46" y="0" width="20" height="20" fill="#c2412d"/><rect x="69" y="0" width="20" height="20" fill="#c2412d"/><rect x="92" y="0" width="20" height="20" fill="#c2412d"/><rect x="115" y="0" width="20" height="20" fill="#c2412d"/><rect x="138" y="0" width="20" height="20" fill="#c2412d"/><rect x="161" y="0" width="20" height="20" fill="#c2412d"/><rect x="184" y="0" width="20" height="20" fill="#c2412d"/><rect x="207" y="0" width="20" height="20" fill="#c2412d"/><rect x="230" y="0" width="20" height="20" fill="#c2412d"/><rect x="253" y="0" width="20" height="20" fill="#c2412d"/><rect x="276" y="0" width="20" height="20" fill="#c2412d"/><rect x="299" y="0" width="20" height="20" fill="#c2412d"/><rect x="322" y="0" width="20" height="20" fill="#c2412d"/><rect x="345" y="0" width="20" height="20" fill="#c2412d"/><rect x="368" y="0" width="20" height="20" fill="#c2412d"/><rect x="392" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="415" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/><rect x="438" y="1" width="18" height="18" fill="none" stroke="#b9b1a0" stroke-width="2"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" fill="#c2412d">
+            <text x="660" y="26">12/20</text>
+            <text x="660" y="86">9/20</text>
+            <text x="660" y="146">17/20</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 6 &mdash; Errors found in 20 government-approved AI scribe systems. Each square is one system.</figcaption>
+      </figure>
+      <p>Nine systems made up treatment steps that were never discussed, such as referrals for therapy or blood tests. Twelve wrote down the wrong medication, and most missed key mental health details (Office of the Auditor General of Ontario, 2026).</p>
+      <p class="why"><b>Takeaway</b>The same technology that gave doctors back time also put wrong information into medical records. It only helps if a human checks the notes.</p>
+
+      <!-- Example 2 -->
+      <p class="example-tag">Example 2 &middot; Fast food</p>
+      <h3>AI at the drive-thru</h3>
+
+      <figure class="side-fig">
+        <svg viewBox="0 0 230 250" role="img" aria-label="Illustration of a drive-thru speaker with a speech bubble saying 18,000 cups of water, please">
+          <rect x="20" y="8" width="196" height="62" rx="4" fill="#1b1a17"/>
+          <path d="M60 70 l-12 22 l32 -22z" fill="#1b1a17"/>
+          <text x="118" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#f3efe6">"18,000 cups of</text>
+          <text x="118" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#f3efe6">water, please."</text>
+          <rect x="86" y="102" width="88" height="104" rx="8" fill="#c2412d"/>
+          <rect x="100" y="116" width="60" height="44" rx="4" fill="#1b1a17"/>
+          <g fill="#c2412d"><circle cx="113" cy="130" r="2.5"/><circle cx="123" cy="130" r="2.5"/><circle cx="133" cy="130" r="2.5"/><circle cx="143" cy="130" r="2.5"/><circle cx="113" cy="140" r="2.5"/><circle cx="123" cy="140" r="2.5"/><circle cx="133" cy="140" r="2.5"/><circle cx="143" cy="140" r="2.5"/><circle cx="113" cy="150" r="2.5"/><circle cx="123" cy="150" r="2.5"/><circle cx="133" cy="150" r="2.5"/><circle cx="143" cy="150" r="2.5"/></g>
+          <rect x="108" y="172" width="44" height="8" rx="2" fill="#f3efe6" opacity=".8"/>
+          <rect x="124" y="206" width="12" height="38" fill="#1b1a17"/>
+          <rect x="100" y="240" width="60" height="6" fill="#1b1a17"/>
+        </svg>
+        <figcaption>Fig. 7 &mdash; An order no human would have accepted.</figcaption>
+      </figure>
+      <p>A more everyday example is the fast-food drive-thru, where an AI voice takes your order instead of a worker.</p>
+      <p><strong>McDonald's</strong> tested an IBM voice-ordering system at more than 100 U.S. restaurants starting in 2021, then shut it off by July 26, 2024 (NBC News, 2024). Before that, customers had posted videos of the AI picking up orders from the wrong car and multiplying items in an order by mistake.</p>
+      <p><strong>Taco Bell</strong> went the other way. Its voice AI went viral in August 2025 when a customer ordered 18,000 cups of water and the system accepted it, so a worker had to step in (Nation's Restaurant News, 2026). Even so, Taco Bell has since <em>expanded</em> the technology to more than 890 restaurants in 38 states (Nation's Restaurant News, 2026).</p>
+      <p class="why" style="clear:both"><b>Takeaway</b>The AI could hear the words, but it couldn't tell that an order was a joke or a mistake. Human judgment still had to fill the gap.</p>
+
+      <!-- Complexity -->
+      <h3 style="margin-top:56px;font-size:34px">Complexity and social challenges</h3>
+      <p class="asked">Provide the complexity or social challenges observed in the application contexts. Why do the situations that use the chosen technology matter? What makes it difficult to use the chosen tech well?</p>
+      <p class="lede">Voice recognition is hard to use well because real people and real places are messy. It doesn't work equally well for everyone, it's used in situations where mistakes are costly, and it has no common sense to catch problems a human would notice.</p>
+
+      <h4 class="sub">It doesn't work equally well for everyone</h4>
+      <p>Voice recognition makes more errors with certain accents and ways of speaking. It is especially hard for people who are deaf or hard of hearing, people who stutter, and people with other speech differences. One study found commercial systems performed significantly worse on speech from deaf and hard-of-hearing speakers (Zhao et al., 2024), and another found consistent accuracy bias against people who stutter across six leading systems (Mujtaba et al., 2024).</p>
+      <p class="why"><b>Why it matters</b>Groups that are already marginalized end up with worse access to the technology, and as it spreads into healthcare and everyday services, that gap affects how they're treated in daily life.</p>
+
+      <h4 class="sub">The stakes can be very high</h4>
+      <p>In healthcare, patient safety comes first. An AI scribe that records the wrong medication or invents a treatment plan could lead to a dangerous mistake if no one catches it. A wrong drive-thru order is annoying; a wrong medical note can be harmful.</p>
+
+      <h4 class="sub">Real-world conditions are hard</h4>
+      <p>Background noise, people talking over each other, and fast conversations all cause errors. Omilia, Taco Bell's voice AI partner, has called the drive-thru one of the most demanding places to use the technology because it is noisy and fast and the menus change by store and by day (QSR Magazine, 2026). The systems also can't recognize pranks or bad intent the way a person can, so they still need human oversight.</p>
+
+      <h4 class="sub">Privacy and consent</h4>
+      <p>Both examples involve recording people: patients sharing private health details, and customers at a drive-thru. That raises questions about what happens to those recordings, who can access them, and whether people actually agreed to be recorded.</p>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#introduction" class="prev"><small>Previous</small>&larr; Introduction</a><a href="#implications" class="next"><small>Next</small>Social Implications &rarr;</a></div>
+  </div>
+
+  <div class="panel" data-panel="implications" role="tabpanel">
+  <!-- ================= 03 IMPLICATIONS ================= -->
+  <section class="chapter" >
+    <div>
+      <div class="num">03</div>
+      <div class="kicker">Social Implications</div>
+    </div>
+    <div class="body">
+      <h2>What's at stake for society</h2>
+      <p class="asked">What social implications does the technology have? Any political or social concerns? Any innate harms or risks?</p>
+      <p class="lede">Voice recognition makes life easier, but it also changes how much privacy we have at home, who gets treated fairly by technology, and whether we can trust a voice on the phone.</p>
+      <p>Socially, the biggest concerns are <strong>privacy</strong> and <strong>bias</strong>. Politically, the concerns are <strong>surveillance</strong> (companies, and potentially governments, holding recordings of people's private lives) and <strong>election misinformation</strong> through cloned voices.</p>
+
+      <div class="pull">If your password leaks, you can change it. <span>If your voice is copied, you can't get a new one.</span></div>
+
+      <h3>Privacy and surveillance</h3>
+      <figure class="side-fig">
+        <svg viewBox="0 0 230 230" role="img" aria-label="Illustration of a smart speaker listening">
+          <path d="M60 120 a55 55 0 0 1 0 -60" transform="translate(-10 40)" fill="none" stroke="#c2412d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 140 a85 85 0 0 1 0 -100" transform="translate(-10 40)" fill="none" stroke="#c2412d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M170 120 a55 55 0 0 0 0 -60" transform="translate(10 40)" fill="none" stroke="#c2412d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M190 140 a85 85 0 0 0 0 -100" transform="translate(10 40)" fill="none" stroke="#c2412d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="115" cy="70" rx="52" ry="14" fill="#1b1a17"/>
+          <ellipse cx="115" cy="70" rx="44" ry="10" fill="none" stroke="#c2412d" stroke-width="4"/>
+          <path d="M63 70 v100 a52 14 0 0 0 104 0 v-100" fill="#2b2925"/>
+          <g fill="#3d3a34">
+            <circle cx="85" cy="110" r="2.5"/><circle cx="100" cy="110" r="2.5"/><circle cx="115" cy="110" r="2.5"/><circle cx="130" cy="110" r="2.5"/><circle cx="145" cy="110" r="2.5"/>
+            <circle cx="92" cy="122" r="2.5"/><circle cx="107" cy="122" r="2.5"/><circle cx="122" cy="122" r="2.5"/><circle cx="137" cy="122" r="2.5"/>
+            <circle cx="85" cy="134" r="2.5"/><circle cx="100" cy="134" r="2.5"/><circle cx="115" cy="134" r="2.5"/><circle cx="130" cy="134" r="2.5"/><circle cx="145" cy="134" r="2.5"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 2 &mdash; Always listening for the wake word.</figcaption>
+      </figure>
+      <p>Voice assistants are always listening for a wake word, like "Hey Siri" or "Alexa," so they sometimes record private conversations by accident.</p>
+      <ul>
+        <li><strong>Apple:</strong> Contractors reviewing Siri recordings heard medical information, drug deals, and intimate moments between couples. This led to a <strong>$95 million</strong> class-action settlement in 2025 (Axios, 2025).</li>
+        <li><strong>Amazon:</strong> Amazon paid a <strong>$25 million</strong> civil penalty in 2023 for keeping children's Alexa recordings indefinitely to improve its algorithms, even after parents asked for them to be deleted (U.S. Department of Justice, 2023).</li>
+      </ul>
+      <p class="why"><b>Why it matters</b>People put these devices in bedrooms and kitchens and around their kids. Users trusted the companies to protect that data, and in both cases the companies didn't.</p>
+
+      <h3 style="clear:both">Bias</h3>
+      <p>A Stanford study tested speech recognition systems from Amazon, Apple, Google, IBM, and Microsoft and found far more errors for Black speakers than for white speakers (Koenecke et al., 2020).</p>
+      <figure>
+        <svg viewBox="0 0 700 130" role="img" aria-label="Bar chart: 35 percent of words misunderstood for Black speakers versus 19 percent for white speakers">
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#1b1a17">
+            <text x="0" y="36">Black speakers</text>
+            <rect x="150" y="18" width="455" height="26" fill="#c2412d"/>
+            <text x="615" y="37" font-weight="500">35%</text>
+            <text x="0" y="86">White speakers</text>
+            <rect x="150" y="68" width="247" height="26" fill="#1b1a17"/>
+            <text x="407" y="87" font-weight="500">19%</text>
+            <line x1="150" y1="8" x2="150" y2="108" stroke="#1b1a17" stroke-width="1"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 3 &mdash; Share of words misunderstood, averaged across five major systems (Koenecke et al., 2020).</figcaption>
+      </figure>
+      <p class="why"><b>Why it matters</b>When the technology is only setting a timer, a mistake is just annoying. In automated job interviews, court transcripts, or accessibility tools, the same errors can cost someone a job, change a legal record, or lock them out of a device they depend on.</p>
+
+      <h3>Fraud and misinformation</h3>
+      <p>AI voice cloning can now copy a person's voice from a short recording, which undermines voice-based security. A BBC reporter used an AI-cloned version of her own voice to get into her accounts at two major UK banks, Santander and Halifax (CX Today, 2024). Cloned voices are also used to scam vulnerable family members, imitate celebrities, and mislead voters, as in the fake Joe Biden robocall sent to New Hampshire voters before the 2024 primary (NPR, 2024).</p>
+      <p class="why"><b>Why it matters</b>We've always trusted a familiar voice. Voice cloning breaks that trust, which affects everything from a call from your grandparent to a message from a political candidate.</p>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#applications" class="prev"><small>Previous</small>&larr; Applications</a><a href="#ethics" class="next"><small>Next</small>Ethical Lenses &rarr;</a></div>
+  </div>
+
+  <div class="panel" data-panel="ethics" role="tabpanel">
+  <!-- ================= 04 ETHICS ================= -->
+  <section class="chapter" >
+    <div>
+      <div class="num">04</div>
+      <div class="kicker">Ethical Lenses</div>
+    </div>
+    <div class="body">
+      <h2>Same technology, different verdicts</h2>
+      <p class="asked">How can we look at the technology from different ethical lenses? How do its social impacts change depending on the lens?</p>
+      <p class="lede">Whether voice recognition looks acceptable depends on which lens you use. By the utilitarian measure it mostly passes; by the justice-and-fairness measure it falls short.</p>
+
+      <figure>
+        <svg viewBox="0 0 700 200" role="img" aria-label="Illustration of a balance scale weighing benefits against harms">
+          <g stroke="#1b1a17" stroke-width="3" fill="none" stroke-linecap="round">
+            <line x1="350" y1="30" x2="350" y2="170"/>
+            <line x1="300" y1="170" x2="400" y2="170"/>
+            <line x1="190" y1="62" x2="510" y2="38"/>
+            <line x1="190" y1="62" x2="150" y2="122"/><line x1="190" y1="62" x2="230" y2="122"/>
+            <line x1="510" y1="38" x2="470" y2="98"/><line x1="510" y1="38" x2="550" y2="98"/>
+          </g>
+          <path d="M140 122 h100 a50 22 0 0 1 -100 0z" fill="#1b1a17"/>
+          <path d="M460 98 h100 a50 22 0 0 1 -100 0z" fill="#c2412d"/>
+          <circle cx="350" cy="30" r="8" fill="#1b1a17"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle" fill="#1b1a17">
+            <text x="190" y="168">Benefits</text>
+            <text x="190" y="186" fill="#6b665c">productivity, accessibility</text>
+            <text x="510" y="144">Harms</text>
+            <text x="510" y="162" fill="#6b665c">privacy, bias, fraud</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 4 &mdash; The utilitarian question: do the benefits outweigh the harms?</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div>
+          <span class="tag">Lens 1</span>
+          <h4>Utilitarianism</h4>
+          <p>The right action produces the greatest balance of benefits over harms for everyone affected (Polok, 2016).</p>
+          <ul>
+            <li><strong>Benefits:</strong> more productivity, accessibility, and convenience. Workers can dictate instead of typing, and people with physical limitations can use their voice instead of a keyboard (Tate, 2024).</li>
+            <li><strong>Harms:</strong> privacy concerns from collecting voice data and accidentally recording private conversations (Seymour et al., 2023).</li>
+          </ul>
+          <p><strong>Verdict:</strong> Ethical as long as the overall benefits to society outweigh the harms.</p>
+        </div>
+        <div>
+          <span class="tag">Lens 2</span>
+          <h4>Justice &amp; fairness</h4>
+          <p>Focuses on individual rights, impartiality, equal treatment, and fair rules (Patel, n.d.).</p>
+          <ul>
+            <li><strong>Concerns:</strong> people's voices are collected without them fully understanding when or how the data is used. Systems also struggle with some accents, languages, and speech patterns, which creates unequal experiences (Tate, 2024). Voice technology can also be misused for fraud and misinformation.</li>
+          </ul>
+          <p><strong>Verdict:</strong> A system that consistently works better for some groups is unfair, even if it helps most users overall.</p>
+        </div>
+      </div>
+
+      <p><strong>How the lenses differ:</strong> A utilitarian might accept some privacy risk, or higher error rates for a small group, if the technology helps millions of people. The justice lens would not, because it holds that every person deserves equal treatment and control over their own data, no matter how large the overall benefit is.</p>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#implications" class="prev"><small>Previous</small>&larr; Social Implications</a><a href="#recommendations" class="next"><small>Next</small>Recommendations &rarr;</a></div>
+  </div>
+
+  <div class="panel" data-panel="recommendations" role="tabpanel">
+  <!-- ================= 05 RECOMMENDATIONS ================= -->
+  <section class="chapter" >
+    <div>
+      <div class="num">05</div>
+      <div class="kicker">Recommendations</div>
+    </div>
+    <div class="body">
+      <h2>Making it less harmful</h2>
+      <p class="asked">What are your future recommendations for using the technology in a less harmful way? Are any technological or social strategies possible? Any policy-level recommendations?</p>
+      <p class="lede">We don't think voice recognition should be banned, because it helps too many people. But no single fix is enough: companies need to build it more safely, people need to know the risks, and governments need rules for when companies don't act on their own.</p>
+      <p>Our three main recommendations: keep voice data on the device and under the user's control, stop relying on voice alone to prove who someone is, and treat a person's voice as protected biometric data by law.</p>
+
+      <div class="three">
+        <div>
+          <h4>Technological</h4>
+          <ul>
+            <li><strong>Privacy first:</strong> process voice on the device instead of the cloud, and clearly explain when recordings are collected, stored, and used (Seymour et al., 2023).</li>
+            <li><strong>Better accuracy:</strong> train on diverse accents, languages, and speech patterns (Tate, 2024).</li>
+            <li><strong>Stop voice-only logins:</strong> use multi-factor authentication, as OpenAI has urged (CX Today, 2024), and improve detection of AI-generated audio.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Social</h4>
+          <ul>
+            <li><strong>Educate the public</strong> about voice-clone scams, e.g., a family "safe word" for emergency calls.</li>
+            <li><strong>Keep a human option</strong> in hiring, healthcare, and the courts.</li>
+            <li><strong>Require consent</strong> before anyone uses or copies someone's voice.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policy</h4>
+          <ul>
+            <li><strong>Protect voiceprints</strong> with a national law modeled on Illinois' BIPA, which requires written consent (Bloomberg Law, n.d.).</li>
+            <li><strong>Expand the FCC's 2024 ruling</strong> that made AI-voice robocalls illegal without consent (NPR, 2024).</li>
+            <li><strong>Follow the EU AI Act</strong>, which bans emotion recognition at work and in schools (Future of Privacy Forum, n.d.).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#ethics" class="prev"><small>Previous</small>&larr; Ethical Lenses</a><a href="#sources" class="next"><small>Next</small>Sources &rarr;</a></div>
+  </div>
+
+  <div class="panel" data-panel="sources" role="tabpanel">
+  <!-- ================= SOURCES ================= -->
+  <section class="chapter sources" >
+    <div>
+      <div class="num">&rarr;</div>
+      <div class="kicker">Sources</div>
+    </div>
+    <div class="body" style="max-width:none">
+      <h2>References</h2>
+      <ol>
+        <li>Amazon Web Services. (n.d.). <em>What is voice recognition?</em> <a href="https://aws.amazon.com/what-is/voice-recognition/">aws.amazon.com</a></li>
+        <li>Axios. (2025, January 3). <em>Apple reaches $95 million settlement in Siri lawsuit.</em> <a href="https://www.axios.com/2025/01/03/apple-siri-lawsuit-settlement-claim-form">axios.com</a></li>
+        <li>Bloomberg Law. (n.d.). <em>'Voiceprints' roil companies as biometrics litigation skyrockets.</em> <a href="https://news.bloomberglaw.com/us-law-week/voiceprints-roil-companies-as-biometrics-litigation-skyrockets">bloomberglaw.com</a></li>
+        <li>CX Today. (2024, November 29). <em>Voice cloning tech is breaking customer authentication systems.</em> <a href="https://www.cxtoday.com/contact-center/voice-cloning-tech-is-breaking-customer-authentication-systems/">cxtoday.com</a></li>
+        <li>Future of Privacy Forum. (n.d.). <em>Red lines under the EU AI Act: Unpacking the prohibition of emotion recognition in the workplace and education institutions.</em> <a href="https://fpf.org/blog/red-lines-under-eu-ai-act-unpacking-the-prohibition-of-emotion-recognition-in-the-workplace-and-education-institutions/">fpf.org</a></li>
+        <li>Koenecke, A., Nam, A., Lake, E., Nudell, J., Quartey, M., Mengesha, Z., Toups, C., Rickford, J. R., Jurafsky, D., &amp; Goel, S. (2020). Racial disparities in automated speech recognition. <em>Proceedings of the National Academy of Sciences, 117</em>(14), 7684&ndash;7689. <a href="https://news.stanford.edu/stories/2020/03/automated-speech-recognition-less-accurate-blacks">Stanford Report</a></li>
+        <li>Mujtaba, D., Mahapatra, N. R., Arney, M., Yaruss, J. S., Gerlach-Houck, H., Herring, C., &amp; Bin, J. (2024). <em>Lost in transcription: Identifying and quantifying the accuracy biases of automatic speech recognition systems against disfluent speech.</em> arXiv. <a href="https://arxiv.org/abs/2405.06150">arxiv.org</a></li>
+        <li>Nation's Restaurant News. (2026, July 8). <em>Taco Bell's drive-thru voice AI expands to nearly 900 restaurants.</em> <a href="https://www.nrn.com/quick-service/taco-bell-s-drive-thru-voice-ai-expands-to-nearly-900-restaurants">nrn.com</a></li>
+        <li>NBC News. (2024). <em>McDonald's to end AI drive-through test with IBM.</em> <a href="https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603">nbcnews.com</a></li>
+        <li>NPR. (2024, February 8). <em>The FCC says AI voices in robocalls are illegal.</em> <a href="https://www.npr.org/2024/02/08/1230052884/the-fcc-says-ai-voices-in-robocalls-are-illegal">npr.org</a></li>
+        <li>Office of the Auditor General of Ontario. (2026, May 12). <em>Use of artificial intelligence in the Ontario government</em> [Special report]. Reported in CTV News: <a href="https://www.ctvnews.ca/toronto/politics/queens-park/article/unsafe-ai-sites-used-by-ontario-government-employees-putting-data-at-risk-auditor/">ctvnews.ca</a></li>
+        <li>Olson, K. D., et al. (2025). Use of ambient AI scribes to reduce administrative burden and professional burnout. <em>JAMA Network Open.</em> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12492056/">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>Patel, R. (n.d.). <em>Ethic of justice.</em> Ethical Educational Leadership, Thompson Rivers University. <a href="https://leadershipethics.pressbooks.tru.ca/chapter/ethic-of-justice/">pressbooks.tru.ca</a></li>
+        <li>Polok, N. (2016, October 7). <em>Five approaches to ethical reasoning.</em> University of Colorado. <a href="https://www.cu.edu/doc/fiveethicalapproaches.pdf">cu.edu</a></li>
+        <li>QSR Magazine. (2026). <em>Taco Bell now has drive-thru AI ordering in about 900 locations.</em> <a href="https://www.qsrmagazine.com/story/taco-bell-now-has-drive-thru-ai-ordering-in-about-900-locations/">qsrmagazine.com</a></li>
+        <li>Seymour, W., et al. (2023, September 2). <em>A systematic review of ethical concerns with voice assistants.</em> Montreal AI Ethics Institute. <a href="https://montrealethics.ai/a-systematic-review-of-ethical-concerns-with-voice-assistants/">montrealethics.ai</a></li>
+        <li>Tate, L. (2024, November 1). <em>The impact of speech recognition technology on the workplace.</em> Kardome. <a href="https://www.kardome.com/resources/blog/speech-recognition-technology-workplace/">kardome.com</a></li>
+        <li>U.S. Department of Justice. (2023, May 31). <em>Amazon agrees to injunctive relief and $25 million civil penalty for alleged violations of children's privacy law relating to Alexa.</em> <a href="https://www.justice.gov/opa/pr/amazon-agrees-injunctive-relief-and-25-million-civil-penalty-alleged-violations-childrens">justice.gov</a></li>
+        <li>Zhao, R., Choi, A. S. G., Koenecke, A., &amp; Rameau, A. (2024). Quantification of automatic speech recognition system performance on d/Deaf and hard of hearing speech. <em>The Laryngoscope.</em> <a href="https://koenecke.infosci.cornell.edu/files/Laryngoscope_Zhao2024.pdf">cornell.edu</a></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <div class="pager"><a href="#recommendations" class="prev"><small>Previous</small>&larr; Recommendations</a></div>
+  </div>
+
+  <footer>
+    <span>IT 304 &middot; Voice Recognition Technology</span>
+    <span>Illustrations drawn for this page</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tabs a');
+  var panels = document.querySelectorAll('.panel');
+  var ids = Array.prototype.map.call(panels, function (p) { return p.dataset.panel; });
+  function show(id, scroll) {
+    if (ids.indexOf(id) === -1) id = 'introduction';
+    panels.forEach(function (p) { p.hidden = p.dataset.panel !== id; });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'); });
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
